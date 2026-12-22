@@ -1,0 +1,56 @@
+schema_version: 1
+
+context:
+  name: aws-eventstream
+  version: "1.4.1"
+  ruby_min: "3.3"
+
+package:
+  name: rb-aws-eventstream
+  version: ${{ version }}
+
+source:
+  url: https://rubygems.org/downloads/${{ name }}-${{ version }}.gem
+  sha256: ceb6a99c61df4bb00344e54aed0351574beca24f87a0d1487d1d2ed80929ce96
+
+build:
+  number: 0
+  noarch: generic
+  script:
+    - gem install -N -l -V --norc --ignore-dependencies ${{ name }}-${{ version }}.gem
+    - gem unpack ${{ name }}-${{ version }}.gem
+
+requirements:
+  host:
+    - ruby ${{ ruby_min }}.*
+  run:
+    - ruby >=${{ ruby_min }}
+
+tests:
+  - package_contents:
+      files:
+        - share/rubygems/gems/${{ name }}-${{ version }}/lib/aws-eventstream.rb
+        - share/rubygems/specifications/${{ name }}-${{ version }}.gemspec
+  - script:
+      - ruby -r aws-eventstream -e 'exit 0'
+    requirements:
+      run:
+        - ruby ${{ ruby_min }}.*
+  - script:
+      - ruby -r aws-eventstream -e 'exit 0'
+    requirements:
+      run:
+        - ruby 4.0.*
+
+about:
+  homepage: https://rubygems.org/gems/aws-eventstream
+  license: Apache-2.0
+  license_file: ${{ name }}-${{ version }}/LICENSE.txt
+  summary: Amazon Web Services event stream library. Decodes and encodes binary stream under `vnd.amazon.event-stream` content-type
+  documentation: https://www.rubydoc.info/gems/aws-eventstream
+  repository: https://github.com/aws/aws-sdk-ruby/tree/master/gems/aws-eventstream
+
+extra:
+  recipe-maintainers:
+    - conda-forge/ruby
+    - pierrsc
